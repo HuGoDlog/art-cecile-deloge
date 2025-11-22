@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cécile Deloge | Artiste Peintre</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- Variables et Reset --- */
+        :root {
+            --primary-dark: #1a1a1a;
+            --gold-accent: #c5a47e;
+            /* Un doré plus doux et chic */
+            --light-bg: #f8f9fa;
+            --text-body: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-body);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+        }
+
+        /* --- Navigation --- */
+        #navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        #navbar.scrolled {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white;
+            /* Blanc par défaut sur le hero */
+            transition: color 0.4s ease;
+        }
+
+        #navbar.scrolled .logo {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            margin-left: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        #navbar.scrolled .nav-links a {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-accent) !important;
+        }
+
+        /* --- Hero Section (Grande image d'accueil) --- */
+        #hero {
+            height: 100vh;
+            background: radial-gradient(circle at center, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            animation: fadeUp 1s ease-out 0.3s backwards;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--gold-accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background 0.3s;
+            animation: fadeUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-gold:hover {
+            background-color: #b08d63;
+            transform: translateY(-3px);
+        }
+
+        /* --- Section Standard Styles --- */
+        section {
+            padding: 6rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold-accent);
+        }
+
+        /* --- Biographie --- */
+        #bio {
+            background-color: white;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        #bio p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .bio-highlight {
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+
+        /* --- Galerie Masonry (Moderne) --- */
+        #galerie {
+            background-color: var(--light-bg);
+        }
+
+        .gallery-masonry {
+            column-count: 3;
+            /* Nombre de colonnes */
+            column-gap: 20px;
+        }
+
+        /* Ajustement pour tablettes et mobiles */
+        @media (max-width: 900px) {
+            .gallery-masonry {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-masonry {
+                column-count: 1;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            margin-bottom: 20px;
+            break-inside: avoid;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.8);
+            /* Fond sombre au survol */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay-title {
+            transform: translateY(0);
+        }
+
+        /* --- Contact --- */
+        #contact {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact p {
+            color: #bbb;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #111;
+            color: #777;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- Animations Keyframes --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo font-serif">Cécile Deloge</div>
+        <div class="nav-links">
+            <a href="#hero">Accueil</a>
+            <a href="#bio">L'Artiste</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Cécile Deloge</h1>
+            <p>Capturer l'âme animale entre réalisme et matière.</p>
+            <a href="#galerie" class="btn-gold">Voir la collection</a>
+        </div>
+    </section>
+
+    <section id="bio">
+        <h2 class="section-title">L'âme des couleurs</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p>
+                Parcourez ma galerie d’art, chaque tableau raconte une histoire et une émotion à travers ses couleurs,
+                ses textures et ses compositions.
+                Vous découvrirez des <span class="bio-highlight">portraits d’animaux sauvages</span>, des portraits «
+                pop »… parfois réalistes, parfois avec une touche d’extrapolation pour captiver le regard.
+            </p>
+            <p>
+                Ma peinture mêle techniques mixtes (<span class="bio-highlight">huile, acrylique, pastel sec, feuille
+                    d’or…</span>).
+                J’aime capter le regard, l’énergie, le mystère des animaux. Mon travail est avant tout émotionnel.
+            </p>
+            <p>
+                Je cherche à aller au-delà de l’apparence pour capturer l’âme avec une palette qui joue de contraste et
+                de <span class="bio-highlight">clair/obscur</span>.
+                J’oscille entre figuration et gestuelle libre pour créer un langage personnel et unique.
+            </p>
+        </div>
+    </section>
+
+    <section id="galerie">
+        <h2 class="section-title">Œuvres Récentes</h2>
+
+        <div class="gallery-masonry">
+            <div class="gallery-item">
+                <img src="chat-noir-or-25x25.jpg" alt="Chat noir et or">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Regard d'Or</h3>
+                    <p>Chat noir, feuille d'or</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="renard-huile-mixte-50x50.jpg" alt="Renard">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Le Rusé</h3>
+                    <p>Renard, technique mixte</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="grand-gorille-150x120.jpg" alt="Grand Gorille">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Le Patriarche</h3>
+                    <p>Grand format, texturé</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="jaguar-25x25.jpg" alt="Léopard aux yeux bleus">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">L'Affût Bleu</h3>
+                    <p>Léopard, détails or</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="cheval-fougueux.jpg" alt="Cheval en mouvement">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Fougue</h3>
+                    <p>Cheval, monochrome dynamique</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="Orchidees-huile-100x30.jpg" alt="Branche d'orchidées">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Délicatesse</h3>
+                    <p>Orchidées, format panoramique</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="lion-pastel-107x77.jpg" alt="Lion profil">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Sérénité Royale</h3>
+                    <p>Lion au pastel</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="chat-gris-pastel-50x65.jpg" alt="Regard chat gris">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Intensité Féline</h3>
+                    <p>Pastel sec</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="tapisserie-medievale-150x120.jpg" alt="Scène médiévale">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Inspiration Tapisserie</h3>
+                    <p>Scène médiévale</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="gorille-32x43.jpg" alt="Portrait Gorille couleur">
+                <div class="gallery-overlay">
+                    <h3 class="overlay-title">Le Penseur</h3>
+                    <p>Portrait gorille</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Acquisition & Contact</h2>
+        <p>Une œuvre vous touche ? Contactez-moi pour en savoir plus.</p>
+        <a href="mailto:acroute.cecile59@gmail.com" class="btn-gold">Envoyer un email</a>
+        <p style="margin-top: 2rem; font-size: 1rem;">acroute.cecile59@gmail.com</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Cécile Deloge - Artiste Peintre. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
